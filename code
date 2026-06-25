@@ -1,0 +1,35 @@
+import csv
+
+FILE = "books.csv"
+
+def add_book():
+    title = input("Enter book title: ")
+    with open(FILE, "a", newline="") as f:
+        csv.writer(f).writerow([title])
+    print("Book added!")
+
+def search_book():
+    try:
+        with open(FILE, "r") as f:
+            for row in csv.reader(f):
+                if row and row[0] == input("Enter title: "):
+                    print("Book found!")
+                    return
+        print("Book not found!")
+    except FileNotFoundError:
+        print("File not found!")
+
+def remove_book():
+    try:
+        title = input("Enter title: ")
+        books = []
+
+        with open(FILE, "r") as f:
+            books = [row for row in csv.reader(f) if row and row[0] != title]
+
+        with open(FILE, "w", newline="") as f:
+            csv.writer(f).writerows(books)
+
+        print("Book removed!")
+    except FileNotFoundError:
+        print("File not found!")
